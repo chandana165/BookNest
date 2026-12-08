@@ -59,3 +59,9 @@ book-card h3 {
         padding: 15px;
     }
 }
+#no-results {
+    color: #d32f2f;
+    font-weight: bold;
+    text-align: center;
+    margin: 20px;
+}
