@@ -16,10 +16,11 @@
         <a href="#favourites">Favourites</a>
     </nav>
     </header>
-    <form>
-        <input type="search" placeholder="Search for books or authors" aria-label="Search for books or authors">
+    <form id="search-form">
+        <input type="search"  id="search-input" placeholder="Search for books or authors" aria-label="Search for books or authors">
         <button type="submit">Search</button>
     </form>
+    <p id="no-results" hidden> No books found. Please try another search.</p>
     <main>
         <section id="home">
             <h2>Discover Your Next Favourite Book</h2>
@@ -63,6 +64,7 @@
             <p>Discover our handpicked selection of must-read books across various genres.</p>
         </section>
         <section id="categories">
+            <h2>popular Categories</h2>
             <ul>
                 <li>Fiction</li>
                 <li>Science</li>
@@ -80,5 +82,6 @@
     <footer>
         <p>© 2026 BookNest. All rights reserved.</p>
     </footer>
+<script src="js/script.js"></script>
 </body>
 </html>
