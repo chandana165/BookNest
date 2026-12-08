@@ -30,7 +30,7 @@
             <h2>Browse Books</h2>
             <p>Find books by title, author, or genre.</p>
             <div class="book-container">
-                <article class="book-card">
+                <article class="book-card" data-category="fiction">
                     <h3>The Alchemist</h3>
                     <img src="images/alchemist.jpg" alt="The Alchemist Book Cover">
                     <p><strong>Author:</strong> Paulo Coelho</p>
@@ -39,7 +39,7 @@
                     <button type="button">View Details</button>
                     <button type="button">Add to Favourites</button>
                 </article>
-                <article class="book-card">
+                <article class="book-card" data-category="biography">
                     <h3>Wings of Fire</h3>
                     <img src="images/wings-of-fire.jpg" alt="Wings of Fire book cover">
                     <p><strong>Author:</strong> A.P.J. Abdul Kalam</p>
@@ -48,7 +48,7 @@
                     <button type="button">View Details</button>
                     <button type="button">Add to Favourite</button>
                 </article>
-                <article class="book-card">
+                <article class="book-card" data-category="self-help">
                     <h3>Atomic Habits</h3>
                     <img src="images/atomic-habits.jpg" alt="Atomic Habits book cover">
                     <p><strong>Author:</strong> James Clear</p>
@@ -65,14 +65,16 @@
         </section>
         <section id="categories">
             <h2>popular Categories</h2>
-            <ul>
-                <li>Fiction</li>
-                <li>Science</li>
-                <li>Technology</li>
-                <li>History</li>
-                <li>Biography</li>
-                <li>Self-Help</li>
-            </ul>
+            <p>Select a category to explore books.</p>
+            <select id="category-filter">
+                <option value="all">All Categories</option>
+                <option value="fiction">Fiction</option>
+                <option value="science">Science</option>
+                <option value="technology">Technology</option>
+                <option value="history">History</option>
+                <option value="biography">Biography</option>
+                <option value="self-help">Self-Help</option>
+            </select>
         </section>
         <section id="favourites">
             <h2>My Favourites</h2>
@@ -82,6 +84,7 @@
     <footer>
         <p>© 2026 BookNest. All rights reserved.</p>
     </footer>
-<script src="js/script.js"></script>
+<script src="js/search.js"></script>
+<script src="js/category.js"></script>
 </body>
 </html>

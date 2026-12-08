@@ -65,3 +65,16 @@ book-card h3 {
     text-align: center;
     margin: 20px;
 }
+#categories {
+    text-align: center;
+    padding: 25px;
+}
+
+#category-filter {
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    background-color: white;
+}
