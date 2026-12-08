@@ -1,0 +1,61 @@
+#browse-books{
+    padding: 30px;
+    text-align: center;
+}
+#browse-books h2{
+    font-size:28px;
+    color:#333;
+}
+#browse-books p{
+    color:#666;
+}
+.book-container{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-top:30px;
+}
+.book-card{
+    background-color:#ffffff;
+    border:1px solid #ddd;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.book-card img{
+    width:150px;
+    height:210px;
+    object-fit:cover;
+    border-radius:6px;
+}
+book-card h3 {
+    color: #333;
+    font-size: 20px;
+    margin-top: 15px;
+}
+.book-card p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+.book-card button {
+    background-color: #5b4b8a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 5px;
+    cursor: pointer;
+}
+.book-card button:hover {
+    background-color: #403365;
+}
+@media (max-width: 768px) {
+    .book-container {
+        grid-template-columns: 1fr;
+    }
+
+    #browse-books {
+        padding: 15px;
+    }
+}
