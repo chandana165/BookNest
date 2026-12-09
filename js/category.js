@@ -1,17 +1,52 @@
-const categoryFilter = document.getElementById("category-filter");
-// Get all book cards
-const allBookCards = document.querySelectorAll(".book-card");
-// Listen for category selection
-categoryFilter.addEventListener("change", function() {
-    const selectedCategory = categoryFilter.value;
-    allBookCards.forEach(function(card) {
-        const bookCategory = card.dataset.category;
-        if (selectedCategory === "all" || bookCategory === selectedCategory) {
-            card.style.display = "";
-        } else {
-            card.style.display = "none";
-        }
 
+(function () {
+
+    const categoryFilter = document.getElementById("category-filter");
+    const noResults = document.getElementById("no-results");
+
+    function filterBooks() {
+
+        const selectedCategory = categoryFilter.value;
+        const searchText = document.getElementById("search-input").value.toLowerCase().trim();
+
+        const bookContainer = document.querySelector(
+            "#browse-books .book-container"
+        );
+
+        const allBookCards = bookContainer.querySelectorAll(".book-card");
+
+        let foundBooks = 0;
+
+        allBookCards.forEach(function (card) {
+
+            const bookCategory = card.dataset.category;
+            const bookDetails = card.textContent.toLowerCase();
+
+            const matchesCategory =
+                selectedCategory === "all" ||
+                bookCategory === selectedCategory;
+
+            const matchesSearch = bookDetails.includes(searchText);
+
+            if (matchesCategory && matchesSearch) {
+                card.style.display = "";
+                foundBooks++;
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+        noResults.hidden = foundBooks > 0;
+    }
+
+    categoryFilter.addEventListener("change", filterBooks);
+
+    document.getElementById("search-input").addEventListener("input", filterBooks);
+
+    document.getElementById("search-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        filterBooks();
     });
 
-});
+})();
