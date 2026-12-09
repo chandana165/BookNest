@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNest</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>BOOKNEST</h1> 
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#browse-books">Browse Books</a>
+        <a href="#categories">Categories</a>
+        <a href="#favourites">Favourites</a>
+    </nav>
+    </header>
+    <form id="search-form">
+        <input type="search"  id="search-input" placeholder="Search for books or authors" aria-label="Search for books or authors">
+        <button type="submit">Search</button>
+    </form>
+    <p id="no-results" hidden> No books found. Please try another search.</p>
+    <main>
+        <section id="home">
+            <h2>Discover Your Next Favourite Book</h2>
+            <p>Explore stories, knowledge and inspiration with BookNest.</p>
+        </section>
+        <section id="browse-books">
+            <h2>Browse Books</h2>
+            <p>Find books by title, author, or genre.</p>
+            <div class="book-container">
+                <article class="book-card" data-category="fiction">
+                    <h3>The Alchemist</h3>
+                    <img src="images/alchemist.jpg" alt="The Alchemist Book Cover">
+                    <p><strong>Author:</strong> Paulo Coelho</p>
+                    <p><strong>Category:</strong> Fiction</p>
+                    <p> A journey about dreams, hope and discovering your personal purpose.</p>
+                    <button type="button">View Details</button>
+                    <button type="button">Add to Favourites</button>
+                </article>
+                <article class="book-card" data-category="biography">
+                    <h3>Wings of Fire</h3>
+                    <img src="images/wings-of-fire.jpg" alt="Wings of Fire book cover">
+                    <p><strong>Author:</strong> A.P.J. Abdul Kalam</p>
+                    <p><strong>Category:</strong> Biography</p>
+                    <p>An inspiring autobiography about the life, dreams and achievements of Dr. A.P.J. Abdul Kalam.</p>
+                    <button type="button">View Details</button>
+                    <button type="button">Add to Favourite</button>
+                </article>
+                <article class="book-card" data-category="self-help">
+                    <h3>Atomic Habits</h3>
+                    <img src="images/atomic-habits.jpg" alt="Atomic Habits book cover">
+                    <p><strong>Author:</strong> James Clear</p>
+                    <p><strong>Category:</strong> Self-help</p>
+                    <p>A practical book about building good habits and making small improvements every day.</p>
+                    <button type="button">View Details</button>
+                    <button type="button">Add to Favourite</button>
+                </article>    
+            </div>
+        </section>
+        <section id="book-details" class="book-details" Style="display: none;">
+            <button id="back-to-books">← Back to Books</button>
+            <div class="book-details-container">
+                <img id="detail-img" src="" alt="Book Cover">
+                <div class="book-info">
+                    <h2 id="detail-title"></h2>
+                    <p id="detail-author"></p>
+                    <p id="detail-category"></p>
+                    <p id="detail-price"></p>
+                    <p id="detail-description"></p>
+                </div>
+            </div>
+        </section>
+        <section id="featured-books">
+            <h2>Featured Books</h2>
+            <p>Discover our handpicked selection of must-read books across various genres.</p>
+        </section>
+        <section id="categories">
+            <h2>popular Categories</h2>
+            <p>Select a category to explore books.</p>
+            <select id="category-filter">
+                <option value="all">All Categories</option>
+                <option value="fiction">Fiction</option>
+                <option value="science">Science</option>
+                <option value="technology">Technology</option>
+                <option value="history">History</option>
+                <option value="biography">Biography</option>
+                <option value="self-help">Self-Help</option>
+            </select>
+        </section>
+        <section id="favourites">
+            <h2>My Favourites</h2>
+            <p>Your saved books will appear here.</p>
+        </section>
+    </main>
+    <footer>
+        <p>© 2026 BookNest. All rights reserved.</p>
+    </footer>
+<script src="js/search.js"></script>
+<script src="js/category.js"></script>
+<script src="js/book-details.js"></script>
+</body>
+</html>
