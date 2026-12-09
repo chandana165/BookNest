@@ -29,6 +29,13 @@
         <section id="browse-books">
             <h2>Browse Books</h2>
             <p>Find books by title, author, or genre.</p>
+            <label for="sort-books">Sort Books:</label>
+            <select id="sort-books">
+                <option value="default">Default</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="title-az">Title: A to Z</option>
+            </select>
             <div class="book-container">
                 <article class="book-card" data-category="fiction">
                     <h3>The Alchemist</h3>
@@ -100,9 +107,9 @@
     <footer>
         <p>© 2026 BookNest. All rights reserved.</p>
     </footer>
-<script src="js/search.js"></script>
 <script src="js/category.js"></script>
 <script src="js/book-details.js"></script>
 <script src="js/favourites.js"></script>
+<script type="module" src="dist/books.js"></script>
 </body>
 </html>
