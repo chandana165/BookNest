@@ -29,7 +29,7 @@
     object-fit:cover;
     border-radius:6px;
 }
-book-card h3 {
+.book-card h3 {
     color: #333;
     font-size: 20px;
     margin-top: 15px;
@@ -77,4 +77,91 @@ book-card h3 {
     font-size: 15px;
     cursor: pointer;
     background-color: white;
+}
+
+/* Book Details Section */
+.book-details {
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+#back-to-books {
+    padding: 10px 20px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+#back-to-books:hover {
+    background-color: #555;
+}
+
+.book-details-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+#detail-img {
+    width: 250px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.book-info {
+    flex: 1;
+}
+
+.book-info h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.book-info p {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+#detail-price {
+    color: #16834a;
+    font-size: 24px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .book-details-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #detail-img {
+        width: 180px;
+        height: 260px;
+    }
+}
+#favourites {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+#favourites h2 {
+    margin-bottom: 15px;
+}
+
+#favourite-container {
+    margin-top: 25px;
+}
+
+#empty-favourites {
+    color: #777;
+    margin-top: 20px;
 }
