@@ -3,7 +3,7 @@ export interface Book {
     title: string;
     author: string;
     category: string;
-    price: string;
+    price: number;
     image: string;
     description: string;
 }

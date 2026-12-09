@@ -1,24 +1,32 @@
 
 (function () {
-
     const categoryFilter = document.getElementById("category-filter");
+    const searchInput = document.getElementById("search-input");
+    const searchForm = document.getElementById("search-form");
     const noResults = document.getElementById("no-results");
+    const bookContainer = document.querySelector(
+        "#browse-books .book-container"
+    );
+
+    if (
+        !categoryFilter ||
+        !searchInput ||
+        !searchForm ||
+        !noResults ||
+        !bookContainer
+    ) {
+        return;
+    }
 
     function filterBooks() {
-
         const selectedCategory = categoryFilter.value;
-        const searchText = document.getElementById("search-input").value.toLowerCase().trim();
-
-        const bookContainer = document.querySelector(
-            "#browse-books .book-container"
-        );
+        const searchText = searchInput.value.toLowerCase().trim();
 
         const allBookCards = bookContainer.querySelectorAll(".book-card");
 
         let foundBooks = 0;
 
         allBookCards.forEach(function (card) {
-
             const bookCategory = card.dataset.category;
             const bookDetails = card.textContent.toLowerCase();
 
@@ -34,7 +42,6 @@
             } else {
                 card.style.display = "none";
             }
-
         });
 
         noResults.hidden = foundBooks > 0;
@@ -42,11 +49,14 @@
 
     categoryFilter.addEventListener("change", filterBooks);
 
-    document.getElementById("search-input").addEventListener("input", filterBooks);
+    searchInput.addEventListener("input", filterBooks);
 
-    document.getElementById("search-form").addEventListener("submit", function (event) {
+    searchForm.addEventListener("submit", function (event) {
         event.preventDefault();
         filterBooks();
     });
+
+    // Reapply filters whenever TypeScript updates the book list
+    document.addEventListener("books-updated", filterBooks);
 
 })();
