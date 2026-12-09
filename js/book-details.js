@@ -13,40 +13,34 @@ const detailDescription = document.getElementById("detail-description");
 
 const backButton = document.getElementById("back-to-books");
 
-const detailBookCards = document.querySelectorAll(".book-card");
-// Display selected book details
-detailBookCards.forEach(card => {
+// Event delegation for dynamically generated books
+bookListing.addEventListener("click", function (event) {
 
-    const viewButton = card.querySelector("button");
+    const viewButton = event.target.closest(".view-details");
 
-    viewButton.addEventListener("click", function () {
+    if (!viewButton) return;
 
-        const image = card.querySelector("img");
-        const title = card.querySelector("h3");
-        const paragraphs = card.querySelectorAll("p");
+    const card = viewButton.closest(".book-card");
 
-        detailImage.src = image.src;
-        detailImage.alt = image.alt;
+    if (!card) return;
 
-        detailTitle.textContent = title.textContent;
+    const image = card.querySelector("img");
+    const title = card.querySelector("h3");
+    const paragraphs = card.querySelectorAll("p");
 
-        detailAuthor.textContent =
-            paragraphs[0].textContent;
+    detailImage.src = image.src;
+    detailImage.alt = image.alt;
 
-        detailCategory.textContent =
-            paragraphs[1].textContent;
+    detailTitle.textContent = title.textContent;
+    detailAuthor.textContent = paragraphs[0].textContent;
+    detailCategory.textContent = paragraphs[1].textContent;
+    detailPrice.textContent = paragraphs[2].textContent;
+    detailDescription.textContent = paragraphs[3].textContent;
 
-        detailDescription.textContent =
-            paragraphs[2].textContent;
+    bookListing.style.display = "none";
+    bookDetails.style.display = "block";
 
-        detailPrice.textContent = "Price: Not available";
-
-        bookListing.style.display = "none";
-        bookDetails.style.display = "block";
-
-        window.scrollTo(0, 0);
-    });
-
+    window.scrollTo(0, 0);
 });
 
 // Back to Books
