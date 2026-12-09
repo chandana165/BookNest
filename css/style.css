@@ -148,3 +148,20 @@
         height: 260px;
     }
 }
+#favourites {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+#favourites h2 {
+    margin-bottom: 15px;
+}
+
+#favourite-container {
+    margin-top: 25px;
+}
+
+#empty-favourites {
+    color: #777;
+    margin-top: 20px;
+}
